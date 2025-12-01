@@ -29,15 +29,24 @@ function App() {
   const closeModal = () => setActiveModal(null);
 
   return (
-    // Main Background with animated gradient - Flex Center for vertical alignment
-    <div className="h-screen w-full bg-gradient-to-br from-cyan-950 via-emerald-900 to-black animate-gradient-slow text-white flex flex-col items-center justify-center relative overflow-hidden font-sans selection:bg-cyan-500/30">
+    // Main Container
+    <div className="h-screen w-full bg-black text-white flex flex-col items-center justify-center relative overflow-hidden font-sans selection:bg-cyan-500/30">
       
-      {/* Background Ambience */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] bg-cyan-900/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-emerald-900/10 rounded-full blur-[120px]" />
-      </div>
+      {/* --- Dynamic Background Layers --- */}
+      
+      {/* 1. Deep Animated Gradient Base (Reflexo de fundo) */}
+      <div className="absolute inset-0 bg-gradient-to-br from-black via-cyan-950 to-emerald-950 bg-[length:400%_400%] animate-gradient-slow z-0" />
+      
+      {/* 2. Floating 'Blobs' for Dynamic Light Reflections */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob opacity-40 pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-emerald-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob opacity-40 pointer-events-none" style={{ animationDelay: '2s' }} />
+      <div className="absolute -bottom-32 left-1/3 w-96 h-96 bg-teal-800/20 rounded-full mix-blend-screen filter blur-3xl animate-blob opacity-40 pointer-events-none" style={{ animationDelay: '4s' }} />
 
+      {/* 3. Noise Overlay for Texture (Optional, adds richness) */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}></div>
+
+
+      {/* --- Main Content --- */}
       <main className="w-full max-w-md px-4 z-10 flex flex-col items-center justify-center max-h-screen">
         
         {/* Main Glass Card - Compact & Elegant */}
@@ -45,10 +54,11 @@ function App() {
           initial={{ opacity: 0, scale: 0.98, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="w-full glass-card rounded-[2rem] p-5 md:p-8 flex flex-col items-center shadow-2xl border border-white/5 relative backdrop-blur-xl bg-black/20"
+          className="w-full glass-card rounded-[2rem] p-5 md:p-8 flex flex-col items-center shadow-2xl relative"
         >
-          {/* Top light accent */}
-          <div className="absolute top-0 w-1/3 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+          {/* Top light accent (Reflexo superior) */}
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+          <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-black/40 to-transparent" />
 
           {/* Profile Section */}
           <div className="flex flex-col items-center mb-4 w-full text-center relative z-10">

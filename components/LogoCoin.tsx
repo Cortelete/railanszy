@@ -53,7 +53,7 @@ export const LogoCoin: React.FC<LogoCoinProps> = ({ onClick }) => {
         style={{ transformStyle: 'preserve-3d' }}
       >
         {/* Front of coin */}
-        <div className="absolute w-full h-full rounded-full overflow-hidden border border-white/40 backface-hidden shadow-[0_0_15px_rgba(255,255,255,0.2)] bg-black">
+        <div className="absolute w-full h-full rounded-full overflow-hidden border border-white/40 backface-hidden shadow-[0_0_15px_rgba(255,255,255,0.2)] bg-gradient-to-br from-cyan-950 to-black">
            {/* Explicit /logo.png path */}
            <img 
              src="/logo.png" 
@@ -63,12 +63,18 @@ export const LogoCoin: React.FC<LogoCoinProps> = ({ onClick }) => {
            <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-white/20 pointer-events-none rounded-full" />
         </div>
         
-        {/* Back of coin (Only visible during spin) */}
+        {/* Back of coin (Visible during spin) */}
         <div 
-            className="absolute w-full h-full rounded-full bg-cyan-950 border border-white/40 flex items-center justify-center backface-hidden shadow-xl"
+            className="absolute w-full h-full rounded-full bg-gradient-to-bl from-cyan-950 to-black border border-white/40 flex items-center justify-center backface-hidden shadow-xl overflow-hidden"
             style={{ transform: 'rotateY(180deg)' }}
         >
-            <span className="text-white font-serif font-light text-xl opacity-80">R</span>
+            {/* Same logo on the back, slightly dimmed */}
+            <img 
+             src="/logo.png" 
+             alt="Logo Rainlanszy Back" 
+             className="w-full h-full object-cover opacity-90 scale-x-[-1]" // Mirrored for natural 3D feel
+           />
+           <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-white/10 pointer-events-none rounded-full" />
         </div>
       </motion.div>
     </div>
